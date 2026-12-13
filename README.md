@@ -30,3 +30,7 @@ Edit `_assets/publications/publications.json`, then run `python3 scripts/render_
 ## Typography
 
 English body text uses Source Serif 4 through Google Fonts. Navigation and captions use Inter through its official rsms.me stylesheet. Webfont loading requires network access; fallbacks are provided. Chinese text uses the locally installed 喜鹊宋体简体版 via `local()`. No font files are currently bundled.
+
+## GitHub Pages
+
+The workflow `.github/workflows/pages.yml` builds the Franklin source and deploys `__site/`. In the repository's Settings → Pages, set Source to **GitHub Actions** (not Deploy from a branch). Pushing Markdown source alone does not render a Franklin website through GitHub's default Jekyll publishing.

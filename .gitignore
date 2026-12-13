@@ -1,0 +1,11 @@
+__site/
+__cache/
+Manifest.toml
+.DS_Store
+
+# Build artifacts and local hosting configuration
+dist/
+.openai/
+
+# Portrait withdrawn from publication
+_assets/images/zhen-bo-su.png

@@ -1,0 +1,66 @@
+(() => {
+  "use strict";
+  if (typeof HTMLDialogElement === "undefined") return;
+  const links = document.querySelectorAll(".research-figure a[href$='.pdf'], .research-entry-image[href$='.pdf']");
+  if (!links.length) return;
+  const dialog = document.createElement("dialog");
+  dialog.className = "figure-viewer";
+  dialog.setAttribute("aria-label", "Research figure");
+  const bar = document.createElement("div");
+  bar.className = "figure-viewer-bar";
+  const pdf = document.createElement("a");
+  pdf.textContent = "Open original PDF";
+  pdf.target = "_blank";
+  pdf.rel = "noopener";
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "figure-close";
+  close.textContent = "Close";
+  const image = document.createElement("img");
+  image.className = "figure-viewer-image";
+  const caption = document.createElement("p");
+  caption.id = "figure-viewer-caption";
+  caption.className = "figure-viewer-caption";
+  dialog.setAttribute("aria-describedby", caption.id);
+  bar.append(pdf, close);
+  dialog.append(bar, image, caption);
+  document.body.append(dialog);
+  let trigger = null;
+  let oldOverflow = "";
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    document.body.style.overflow = oldOverflow;
+    if (trigger) trigger.focus({ preventScroll: true });
+  });
+  links.forEach(link => {
+    const thumbnail = link.querySelector("img");
+    if (!thumbnail) return;
+    link.classList.add("figure-zoom");
+    link.setAttribute("aria-haspopup", "dialog");
+    link.setAttribute("aria-label", "Enlarge figure: " + thumbnail.alt);
+    const hint = document.createElement("span");
+    hint.className = "zoom-hint";
+    hint.textContent = "View full figure";
+    hint.setAttribute("aria-hidden", "true");
+    link.append(hint);
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      trigger = link;
+      image.src = thumbnail.currentSrc || thumbnail.src;
+      image.alt = thumbnail.alt;
+      pdf.href = link.href;
+      const figureCaption = link.closest("figure")?.querySelector("figcaption");
+      caption.textContent = figureCaption ? figureCaption.textContent.replace("Click a panel to enlarge it or open the PDF.", "").trim() : thumbnail.alt;
+      oldOverflow = document.body.style.overflow;
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+      close.focus();
+    });
+  });
+})();

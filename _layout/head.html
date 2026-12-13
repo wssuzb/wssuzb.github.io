@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{isdef descr}}{{fill descr}}{{else}}{{fill website_descr}}{{end}}">
+<meta property="og:title" content="{{fill title}} · Zhen-Bo Su">
+<meta property="og:description" content="{{isdef descr}}{{fill descr}}{{else}}{{fill website_descr}}{{end}}">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>{{fill title}} · Zhen-Bo Su</title><link rel="stylesheet" href="/css/basic.css">{{if hasmath}}{{insert head_katex.html}}{{end}}</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header{{ispage index}} class="home-header"{{end}}>{{ispage index}}{{else}}<a class="name" href="/">Zhen-Bo Su</a>{{end}}<nav aria-label="Main navigation"><a href="/" {{ispage index}}aria-current="page"{{end}}>Home</a><a href="/research/" {{isdef research_page}}aria-current="page"{{end}}>Research</a><a href="/publications/" {{ispage publications}}aria-current="page"{{end}}>Publications</a></nav></header>
+<main id="main">
